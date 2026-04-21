@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MysticalG Projects</title>
+  <meta
+    name="description"
+    content="Launcher page for MysticalG GitHub Pages projects, apps, tools, and playable demos."
+  >
+  <style data-footer-adsense-style>
+    .footer-adsense {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-adsense__label {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-adsense__unit {
+      display: block;
+      width: 100%;
+      min-height: 90px;
+    }
+  </style>
+  <script src="./adsense-config.js"></script>
+  <script>
+    (function () {
+      const config = window.__FOOTER_ADSENSE__;
+      if (
+        !config ||
+        !config.client ||
+        !config.slot ||
+        document.querySelector("script[data-footer-adsense-loader]")
+      ) {
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src =
+        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+        encodeURIComponent(config.client);
+      script.crossOrigin = "anonymous";
+      script.dataset.footerAdsenseLoader = "true";
+      document.head.appendChild(script);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0a1118;
+      --panel: rgba(14, 24, 36, 0.92);
+      --panel-strong: rgba(19, 31, 46, 0.98);
+      --line: rgba(125, 168, 209, 0.16);
+      --ink: #edf5ff;
+      --muted: #aac0d8;
+      --accent: #8fd0ff;
+      --accent-strong: #d6f0ff;
+      --glow: rgba(92, 194, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(63, 127, 189, 0.24), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(79, 180, 255, 0.12), transparent 28%),
+        linear-gradient(180deg, #071017 0%, var(--bg) 100%);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 20px 84px;
+    }
+
+    .hero {
+      padding: 34px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(13, 24, 38, 0.96), rgba(10, 18, 28, 0.94));
+      border: 1px solid var(--line);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(143, 208, 255, 0.1);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-block;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .button {
+      color: #071017;
+      background: linear-gradient(135deg, #bfe8ff, #8fd0ff);
+      box-shadow: 0 12px 30px var(--glow);
+    }
+
+    .button-secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 30px;
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card a {
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding-top: 32px;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">MysticalG Project Index</div>
+      <h1>Apps, tools, and browser builds in one place.</h1>
+      <p class="lead">
+        This root page anchors the public GitHub Pages host for MysticalG projects. Use it as
+        a hub for desktop apps, landing pages, utilities, and playable demos published under
+        <code>mysticalg.github.io</code>.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/mysticalg">Open GitHub profile</a>
+        <a class="button-secondary" href="https://mysticalg.github.io/AI-Workspace-Archive-Pad/">Visit a live project</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h2>Utilities</h2>
+          <p>Browser-based tools and lightweight pages published from individual repositories.</p>
+          <a href="https://mysticalg.github.io/AI-Synth/">AI-Synth</a><br>
+          <a href="https://mysticalg.github.io/AI-Music-Studio/">AI Music Studio</a><br>
+          <a href="https://mysticalg.github.io/dev-toolkit/">DevToolkit</a>
+        </article>
+        <article class="card">
+          <h2>Games</h2>
+          <p>Playable static builds, retro experiments, and browser demos.</p>
+          <a href="https://mysticalg.github.io/Nuclear-Commando/">Nuclear Commando</a><br>
+          <a href="https://mysticalg.github.io/GrandTheftAutoMini/">Grand Theft Auto Mini</a><br>
+          <a href="https://mysticalg.github.io/Gold-Digger/">Gold Digger</a>
+        </article>
+        <article class="card">
+          <h2>Product Pages</h2>
+          <p>Download, support, and privacy pages for apps and hosted products.</p>
+          <a href="https://mysticalg.github.io/AI-Workspace-Archive-Pad/">AI Workspace Archive Pad</a><br>
+          <a href="https://mysticalg.github.io/Backchat/">Backchat</a><br>
+          <a href="https://mysticalg.github.io/Grok-Video-Studio/">Grok Video Studio</a>
+        </article>
+      </div>
+      <p class="footer-note">
+        More projects continue to live at their individual repository paths and custom domains.
+      </p>
+      <div class="footer-adsense" data-footer-adsense hidden>
+        <p class="footer-adsense__label">Advertisement</p>
+        <ins
+          class="adsbygoogle footer-adsense__unit"
+          style="display:block"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+      </div>
+      <script>
+        (function () {
+          const wrapper = document.currentScript.previousElementSibling;
+          const config = window.__FOOTER_ADSENSE__;
+          if (!wrapper || !config || !config.client || !config.slot) {
+            return;
+          }
+
+          const unit = wrapper.querySelector(".adsbygoogle");
+          if (!unit) {
+            return;
+          }
+
+          unit.setAttribute("data-ad-client", config.client);
+          unit.setAttribute("data-ad-slot", config.slot);
+          wrapper.hidden = false;
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (error) {
+            console.error("Footer AdSense failed to render", error);
+          }
+        })();
+      </script>
+    </section>
+  </main>
+</body>
+</html>
