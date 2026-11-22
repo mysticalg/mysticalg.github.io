@@ -206,6 +206,36 @@
         padding: 24px;
       }
     }
+
+    html { scroll-behavior: smooth; }
+    a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .games-section { margin-top: 56px; scroll-margin-top: 24px; }
+    .section-heading { display:flex; gap:24px; justify-content:space-between; align-items:center; }
+    .section-heading h2 { margin:0; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.035em; }
+    .section-heading .lead { max-width:670px; }
+    .game-count { flex-shrink:0; color:var(--accent); font-weight:700; border:1px solid var(--line); border-radius:999px; padding:12px 18px; }
+    .search-label { display:block; margin:28px 0 10px; font-weight:700; }
+    #game-search { width:100%; max-width:460px; padding:15px 18px; font:inherit; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); }
+    #game-search::placeholder { color:var(--muted); }
+    .search-status { color:var(--muted); font-size:.9rem; margin:14px 0 24px; }
+    .games-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .game-card { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--panel); display:flex; flex-direction:column; }
+    .game-card[hidden] { display:none; }
+    .game-image { display:block; overflow:hidden; background:#03080d; aspect-ratio:16/10; }
+    .game-image img { width:100%; height:100%; object-fit:contain; display:block; transition:transform .2s ease; }
+    .game-image:hover img { transform:scale(1.03); }
+    .game-info { padding:21px; display:flex; flex-direction:column; flex:1; }
+    .game-tag { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+    .game-info h3 { margin:10px 0; font-size:1.15rem; line-height:1.3; }
+    .game-info h3 a { color:var(--ink); text-decoration:none; }
+    .game-info p { color:var(--muted); font-size:.94rem; line-height:1.65; margin:0 0 22px; }
+    .game-links { display:flex; justify-content:space-between; gap:14px; margin-top:auto; }
+    .game-links a { color:var(--accent-strong); font-weight:700; text-decoration:none; }
+    .game-links .source-link { color:var(--muted); font-weight:400; }
+    .game-links a:hover, .game-info h3 a:hover { text-decoration:underline; }
+    @media(max-width:850px) { .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:560px) { .games-grid { grid-template-columns:1fr; } .section-heading { display:block; } .game-count { display:inline-block; margin-top:20px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .game-image img { transition:none; } }
   </style>
 </head>
 <body>
@@ -220,7 +250,7 @@
       </p>
       <div class="actions">
         <a class="button" href="https://github.com/mysticalg">Open GitHub profile</a>
-        <a class="button-secondary" href="https://mysticalg.github.io/AI-Workspace-Archive-Pad/">Visit a live project</a>
+        <a class="button-secondary" href="#games">Browse all 25 games</a>
       </div>
       <div class="grid">
         <article class="card">
@@ -232,7 +262,7 @@
         </article>
         <article class="card">
           <h2>Games</h2>
-          <p>Playable static builds, retro experiments, and browser demos.</p>
+          <p>Explore all 25 games below, with screenshots and links to play.</p>
           <a href="https://mysticalg.github.io/Nuclear-Commando/">Nuclear Commando</a><br>
           <a href="https://mysticalg.github.io/GrandTheftAutoMini/">Grand Theft Auto Mini</a><br>
           <a href="https://mysticalg.github.io/Gold-Digger/">Gold Digger</a>
@@ -317,6 +347,156 @@
         })();
       </script>
     </section>
+
+    <section id="games" class="games-section" aria-labelledby="games-heading">
+      <div class="section-heading"><div><div class="eyebrow">The games collection</div><h2 id="games-heading">Pick your next game.</h2><p class="lead">Arcade action, strategy, retro adventures and browser reconstructions. Open a screenshot to visit its game page.</p></div><span class="game-count">25 games</span></div>
+      <label class="search-label" for="game-search">Find a game</label>
+      <input id="game-search" type="search" placeholder="Search games…" autocomplete="off" aria-controls="games-grid">
+      <p class="search-status" id="search-status" role="status" aria-live="polite">Showing all 25 games</p>
+      <div class="games-grid" id="games-grid">
+        <article class="game-card" data-title="720°: skate city">
+          <a class="game-image" href="https://mysticalg.github.io/720degrees/" aria-label="Open 720°: Skate City"><img src="./images/games/720degrees.jpg" alt="Screenshot of 720°: Skate City" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/720degrees/">720°: Skate City</a></h3><p>Skate the city, land tricks and compete in four skate parks.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/720degrees/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/720degrees">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="bellbound academy">
+          <a class="game-image" href="https://mysticalg.github.io/SkoolDaze/" aria-label="Open Bellbound Academy"><img src="./images/games/SkoolDaze.jpg" alt="Screenshot of Bellbound Academy" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/SkoolDaze/">Bellbound Academy</a></h3><p>A school-life sim with lessons, lively pupils and classroom mischief.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/SkoolDaze/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/SkoolDaze">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="deathchase: rewired">
+          <a class="game-image" href="https://mysticalg.github.io/deathchase-rewired/" aria-label="Open Deathchase: Rewired"><img src="./images/games/deathchase-rewired.jpg" alt="Screenshot of Deathchase: Rewired" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/deathchase-rewired/">Deathchase: Rewired</a></h3><p>A 3D motorcycle combat game with forest runs and city arenas.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/deathchase-rewired/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/deathchase-rewired">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="epoch isles">
+          <a class="game-image" href="https://mysticalg.github.io/epoch-isles/" aria-label="Open Epoch Isles"><img src="./images/games/epoch-isles.jpg" alt="Screenshot of Epoch Isles" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/epoch-isles/">Epoch Isles</a></h3><p>Develop island cities, research technology and command visible sieges.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/epoch-isles/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/epoch-isles">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="final fight">
+          <a class="game-image" href="https://mysticalg.github.io/final-fight-web-playtest/" aria-label="Open Final Fight"><img src="./images/games/final-fight-web-playtest.jpg" alt="Screenshot of Final Fight" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/final-fight-web-playtest/">Final Fight</a></h3><p>Choose Guy, Cody or Haggar and fight through the Slum and Subway. Incomplete playtest.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/final-fight-web-playtest/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/final-fight-web-playtest">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="galaxion retro">
+          <a class="game-image" href="https://mysticalg.github.io/SpaceInvaders/" aria-label="Open Galaxion Retro"><img src="./images/games/SpaceInvaders.jpg" alt="Screenshot of Galaxion Retro" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/SpaceInvaders/">Galaxion Retro</a></h3><p>Arcade space combat with enemy formations, weapon upgrades and bombs.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/SpaceInvaders/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/SpaceInvaders">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="gold digger">
+          <a class="game-image" href="https://mysticalg.github.io/Gold-Digger/" aria-label="Open Gold Digger"><img src="./images/games/Gold-Digger.jpg" alt="Screenshot of Gold Digger" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/Gold-Digger/">Gold Digger</a></h3><p>Dig for treasure, explore archaeological sites and upgrade your gear.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/Gold-Digger/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/Gold-Digger">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="grand theft auto mini">
+          <a class="game-image" href="https://mysticalg.github.io/GrandTheftAutoMini/" aria-label="Open Grand Theft Auto Mini"><img src="./images/games/GrandTheftAutoMini.jpg" alt="Screenshot of Grand Theft Auto Mini" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/GrandTheftAutoMini/">Grand Theft Auto Mini</a></h3><p>Drive, explore, take missions and evade the police in an open city.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/GrandTheftAutoMini/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/GrandTheftAutoMini">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="how to be a complete bastard">
+          <a class="game-image" href="https://mysticalg.github.io/how-to-be-a-complete-bastard-js/" aria-label="Open How to Be a Complete Bastard"><img src="./images/games/how-to-be-a-complete-bastard-js.jpg" alt="Screenshot of How to Be a Complete Bastard" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/how-to-be-a-complete-bastard-js/">How to Be a Complete Bastard</a></h3><p>Explore fourteen rooms in a native JavaScript recovery with original and photoreal presentations.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/how-to-be-a-complete-bastard-js/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/how-to-be-a-complete-bastard-js">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="last light: horde defense">
+          <a class="game-image" href="https://mysticalg.github.io/last-light-horde-defense/" aria-label="Open Last Light: Horde Defense"><img src="./images/games/last-light-horde-defense.jpg" alt="Screenshot of Last Light: Horde Defense" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/last-light-horde-defense/">Last Light: Horde Defense</a></h3><p>Build turrets and traps to hold the line against zombie hordes.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/last-light-horde-defense/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/last-light-horde-defense">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="lords: html5 edition">
+          <a class="game-image" href="https://mysticalg.github.io/lords/" aria-label="Open Lords: HTML5 Edition"><img src="./images/games/lords.jpg" alt="Screenshot of Lords: HTML5 Edition" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/lords/">Lords: HTML5 Edition</a></h3><p>Turn-based fantasy tactics, spellcasting and exploration.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/lords/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/lords">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="manicwilly">
+          <a class="game-image" href="https://mysticalg.github.io/ManicWilly/" aria-label="Open ManicWilly"><img src="./images/games/ManicWilly.jpg" alt="Screenshot of ManicWilly" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/ManicWilly/">ManicWilly</a></h3><p>Explore interconnected rooms, dodge enemies and collect every item.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/ManicWilly/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/ManicWilly">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="nuclear commando">
+          <a class="game-image" href="https://mysticalg.github.io/Nuclear-Commando/" aria-label="Open Nuclear Commando"><img src="./images/games/Nuclear-Commando.jpg" alt="Screenshot of Nuclear Commando" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/Nuclear-Commando/">Nuclear Commando</a></h3><p>A side-scrolling shooter with tactical objectives and boss fights.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/Nuclear-Commando/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/Nuclear-Commando">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="renegade retro">
+          <a class="game-image" href="https://mysticalg.github.io/Renegade/" aria-label="Open Renegade Retro"><img src="./images/games/Renegade.jpg" alt="Screenshot of Renegade Retro" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/Renegade/">Renegade Retro</a></h3><p>A retro street brawler with punches, kicks and gang encounters.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/Renegade/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/Renegade">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="saboteur ii: shadow operative">
+          <a class="game-image" href="https://mysticalg.github.io/saboteur/saboteur.html" aria-label="Open Saboteur II: Shadow Operative"><img src="./images/games/saboteur.jpg" alt="Screenshot of Saboteur II: Shadow Operative" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/saboteur/saboteur.html">Saboteur II: Shadow Operative</a></h3><p>Infiltrate a hostile facility in this retro action platformer.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/saboteur/saboteur.html">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/saboteur">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="simcity: snes reconstruction">
+          <a class="game-image" href="https://mysticalg.github.io/simcity-snes-native/" aria-label="Open SimCity: SNES Reconstruction"><img src="./images/games/simcity-snes-native.jpg" alt="Screenshot of SimCity: SNES Reconstruction" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/simcity-snes-native/">SimCity: SNES Reconstruction</a></h3><p>Build a city in this native browser reconstruction. Simulation and scenarios remain in development.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/simcity-snes-native/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/simcity-snes-native">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="space trader">
+          <a class="game-image" href="https://github.com/mysticalg/Space-Trader" aria-label="Open Space Trader"><img src="./images/games/Space-Trader.jpg" alt="Screenshot of Space Trader" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Server prototype</span><h3><a href="https://github.com/mysticalg/Space-Trader">Space Trader</a></h3><p>A multiplayer monster-trading RPG prototype. Requires a running server; screenshot shows the local client.</p>
+          <div class="game-links"><a href="https://github.com/mysticalg/Space-Trader">View project <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+        <article class="game-card" data-title="star guard">
+          <a class="game-image" href="https://mysticalg.github.io/star-guard/" aria-label="Open Star Guard"><img src="./images/games/star-guard.jpg" alt="Screenshot of Star Guard" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/star-guard/">Star Guard</a></h3><p>A glowing arcade space shooter with ricochet weapons and insect squadrons.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/star-guard/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/star-guard">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="street fighter ii">
+          <a class="game-image" href="https://mysticalg.github.io/sf2-web-playtest/" aria-label="Open Street Fighter II"><img src="./images/games/sf2-web-playtest.jpg" alt="Screenshot of Street Fighter II" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/sf2-web-playtest/">Street Fighter II</a></h3><p>A browser fighting-game playtest with multiple editions. Reconstruction in progress.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/sf2-web-playtest/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/sf2-web-playtest">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="super mario bros. 3">
+          <a class="game-image" href="https://mysticalg.github.io/mario3-browser/" aria-label="Open Super Mario Bros. 3"><img src="./images/games/mario3-browser.jpg" alt="Screenshot of Super Mario Bros. 3" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/mario3-browser/">Super Mario Bros. 3</a></h3><p>An evolving browser reconstruction with three courses, touch and gamepad controls.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/mario3-browser/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/mario3-browser">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="super probotector">
+          <a class="game-image" href="https://mysticalg.github.io/super-probotector-native-js/" aria-label="Open Super Probotector"><img src="./images/games/super-probotector-native-js.jpg" alt="Screenshot of Super Probotector" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/super-probotector-native-js/">Super Probotector</a></h3><p>A native browser port with a Stage 1 prototype and partial Stage 2.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/super-probotector-native-js/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/super-probotector-native-js">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="the great escape">
+          <a class="game-image" href="https://mysticalg.github.io/The-Great-Escape/" aria-label="Open The Great Escape"><img src="./images/games/The-Great-Escape.jpg" alt="Screenshot of The Great Escape" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/The-Great-Escape/">The Great Escape</a></h3><p>Explore a guarded prison camp and find your route to freedom.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/The-Great-Escape/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/The-Great-Escape">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="the hive: modern edition">
+          <a class="game-image" href="https://mysticalg.github.io/aliens-modern/" aria-label="Open The Hive: Modern Edition"><img src="./images/games/aliens-modern.jpg" alt="Screenshot of The Hive: Modern Edition" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/aliens-modern/">The Hive: Modern Edition</a></h3><p>A 3D remake of The Hive with first-person combat and touch controls.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/aliens-modern/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/aliens-modern">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="the hive: ps1 edition">
+          <a class="game-image" href="https://mysticalg.github.io/aliens-ps1-game/" aria-label="Open The Hive: PS1 Edition"><img src="./images/games/aliens-ps1-game.jpg" alt="Screenshot of The Hive: PS1 Edition" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Browser game</span><h3><a href="https://mysticalg.github.io/aliens-ps1-game/">The Hive: PS1 Edition</a></h3><p>A retro Aliens fan campaign with eight chapters and in-engine cutscenes.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/aliens-ps1-game/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/aliens-ps1-game">Source</a></div></div>
+        </article>
+        <article class="game-card" data-title="wrestlefest">
+          <a class="game-image" href="https://mysticalg.github.io/wwfwfest-js/" aria-label="Open WrestleFest"><img src="./images/games/wwfwfest-js.jpg" alt="Screenshot of WrestleFest" width="640" height="400" loading="lazy" decoding="async"></a>
+          <div class="game-info"><span class="game-tag">Work in progress</span><h3><a href="https://mysticalg.github.io/wwfwfest-js/">WrestleFest</a></h3><p>An early wrestling reconstruction with recovered graphics. Match systems remain incomplete.</p>
+          <div class="game-links"><a href="https://mysticalg.github.io/wwfwfest-js/">Play game <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/mysticalg/wwfwfest-js">Source</a></div></div>
+        </article>
+      </div>
+      <p id="no-games" hidden>No games match your search. Try another title.</p>
+      <p class="footer-note">Some games are unfinished prototypes or fan reconstructions; check each project for its current status and credits.</p>
+    </section>
+    <script>
+      const search = document.getElementById('game-search');
+      const games = Array.from(document.querySelectorAll('.game-card'));
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        let shown = 0;
+        games.forEach(card => {
+          card.hidden = !card.textContent.toLowerCase().includes(query);
+          if (!card.hidden) shown++;
+        });
+        document.getElementById('search-status').textContent = query ? `Showing ${shown} of ${games.length} games` : `Showing all ${games.length} games`;
+        document.getElementById('no-games').hidden = shown !== 0;
+      });
+    </script>
   </main>
 </body>
 </html>
